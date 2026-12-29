@@ -2,7 +2,7 @@ import { useDeferredValue, useEffect, useMemo, useState } from 'react'
 import { Duraklar } from './Duraklar'
 import { Kur } from './Kur'
 import { Lexicon } from './lib/lexicon'
-import { analyze, type Train } from './lib/morphology'
+import { analyze, correct, textOf, type Train } from './lib/morphology'
 import { Ray } from './Ray'
 import { Tren } from './Tren'
 
@@ -70,7 +70,12 @@ function Ayir({ lexicon, onExtend }: { lexicon: Lexicon; onExtend: (train: Train
   const [reading, setReading] = useState(0)
   const [selected, setSelected] = useState<number | null>(null)
   const deferred = useDeferredValue(text)
-  const words = useMemo(() => wordsIn(deferred).map((word) => ({ word, readings: analyze(word, lexicon).slice(0, 6) })), [deferred, lexicon])
+  const words = useMemo(() => wordsIn(deferred).map((word) => {
+    const readings = analyze(word, lexicon)
+    const correction = correct(word, readings, lexicon)
+    // Kurala uymayan yazımı ayırıp doğruymuş gibi göstermek yanıltır.
+    return { word, correction, readings: correction ? [] : readings.slice(0, 6) }
+  }), [deferred, lexicon])
 
   function write(next: string) {
     setText(next)
@@ -108,9 +113,12 @@ function Ayir({ lexicon, onExtend }: { lexicon: Lexicon; onExtend: (train: Train
             })}
           </Ray>
         )}
-        {words.map(({ word, readings }, i) => readings.length === 0 && (
-          <p key={i} className="bos">"{word}" çözülemedi. Yazımını denetle.</p>
-        ))}
+        {words.map(({ word, readings, correction }, i) => readings.length === 0 && (correction ? (
+          <div key={i} className="yanlis" role="status">
+            <p>"{word}" kurala uymuyor. Doğrusu <button onClick={() => write(text.replace(word, textOf(correction.train)))}>{textOf(correction.train)}</button></p>
+            {correction.rules.length > 0 && <ul>{correction.rules.map((rule) => <li key={rule.text}>{rule.text}</li>)}</ul>}
+          </div>
+        ) : <p key={i} className="bos">"{word}" çözülemedi. Yazımını denetle.</p>))}
       </section>
       {train && current && (
         <div className="alt">

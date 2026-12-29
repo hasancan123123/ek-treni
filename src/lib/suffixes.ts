@@ -137,6 +137,7 @@ export const SUFFIXES: Suffix[] = [
     ['ymış', '(y)mIş', 'Ek-fiil, duyulan geçmiş', 'İmiş: sonradan öğrenildiğini anlatır.', [...NOMINAL, 'Zaman', 'Koşul', 'Soru'], 'Zaman', 1.2, common],
     ['ysa', '(y)sA', 'Ek-fiil, koşul', 'İse: koşul anlamı katar.', [...NOMINAL, 'Zaman', 'Geçmiş'], 'Koşul', 1.2, common],
     ['ken', '(y)ken', 'Ek-fiil, zarf', 'İken: o sırada anlamı katar.', [...NOMINAL, 'Zaman'], 'Bitti', 1],
+    ['dırlar', 'DIrlAr', 'Bildirme, 3. çoğul kişi', 'Onlar için kesinlik ya da güçlü olasılık katar.', [...NOMINAL, 'Zaman'], 'Bitti', 1.3],
     ['dır', 'DIr', 'Bildirme', 'Kesinlik ya da güçlü olasılık katar.', [...NOMINAL, 'Mastar', 'Zaman', 'Kişi', 'Soru'], 'Bitti', 1.1, common],
   ]),
   ...rows('kişi', [

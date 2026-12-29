@@ -34,6 +34,10 @@ nav [aria-pressed='true'] { color: var(--sari); background: var(--siyah); }
 .ornekler button { max-width: 100%; padding: 0; border: 0; background: none; text-align: left; text-decoration: underline; text-underline-offset: 4px; overflow-wrap: anywhere; }
 .ornekler [aria-pressed='true'] { font-weight: 800; text-decoration-thickness: 3px; }
 .bos { margin-top: 2rem; font-size: 1.25rem; font-weight: 600; }
+.yanlis { max-width: 62ch; margin-top: 2rem; }
+.yanlis p { font-size: 1.25rem; font-weight: 600; }
+.yanlis button { padding: 0; border: 0; background: none; font-weight: 900; text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 4px; }
+.yanlis ul { margin-top: 0.4rem; padding-left: 1.1rem; list-style: disc; }
 .ana { margin-top: 1.25rem; padding: 0.6rem 1.1rem 0.5rem; border: 0; color: #fff; background: var(--siyah); font-weight: 700; }
 
 /* Tek ray: sığmazsa Ray.tsx küçültür, sonra kaydırır. */

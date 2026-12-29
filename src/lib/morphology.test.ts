@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { beforeAll, describe, expect, it } from 'vitest'
 import { Lexicon } from './lexicon'
-import { analyze, attach, start, textOf, type Train } from './morphology'
+import { analyze, attach, correct, start, textOf, type Train } from './morphology'
 import { fold, join } from './phonology'
 import { endCost, FROM } from './suffixes'
 
@@ -91,6 +91,27 @@ describe('analyze', () => {
 
   it('harf olmayan ya da çözülemeyen girdide boş döner', () => {
     expect([analyze('', lexicon), analyze('brrr', lexicon)]).toEqual([[], []])
+  })
+})
+
+describe('correct', () => {
+  const fix = (word: string) => {
+    const found = correct(word, analyze(word, lexicon), lexicon)
+    return found && textOf(found.train)
+  }
+
+  it.each([
+    ['dolapı', 'dolabı'], ['kitapım', 'kitabım'], ['ağaçı', 'ağacı'], ['şehire', 'şehre'], ['renki', 'rengi'],
+    ['evlar', 'evler'], ['kitaplerden', 'kitaplardan'], ['ağaçda', 'ağaçta'], ['saatlar', 'saatler'], ['olmasi', 'olması'],
+  ])('%s yerine %s önerir', (wrong, right) => expect(fix(wrong)).toBe(right))
+
+  it('hatanın olduğu yerdeki kuralı söyler', () => {
+    const { rules } = correct('dolapı', analyze('dolapı', lexicon), lexicon)!
+    expect(rules.map((r) => r.sound)).toEqual(['yumuşama'])
+  })
+
+  it.each(['dolabı', 'dolaplar', 'evi', 'saatler', 'Ahmeti', "Kitap'ı", 'blokzincirleri', 'topu', 'sinan', 'iran', 'iranlı', 'içerde', 'nesi', 'değildirler'])('doğru yazılan "%s" için öneri yapmaz', (word) => {
+    expect(fix(word)).toBeNull()
   })
 })
 

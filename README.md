@@ -12,6 +12,7 @@ Türkçe bir kelime yaz, eklerine ayrılıp trene dönüşsün. Kök lokomotif, 
 
 - Kelimeyi kökten başlayarak durak durak kuruyor ve her adımda hangi ses kuralının çalıştığını açıklıyor.
 - Eş yazılan kelimelerin bütün okumalarını buluyor. "Yüzün" hem "senin yüzün" hem de "siz yüzün" emri olabilir.
+- Kurala uymayan yazımı yakalayıp doğrusunu nedeniyle söylüyor: "dolapı" değil "dolabı".
 - "Kendin kur" bölümünde yalnızca dil bilgisine uyan ekleri sunuyor, sesleri kendisi ayarlıyor.
 - Sözlükte olmayan kökleri tahmin ediyor ve tahmin olduğunu söylüyor.
 

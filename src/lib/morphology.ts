@@ -102,3 +102,79 @@ function dedupe(trains: Train[]): Train[] {
     return !seen.has(key) && seen.add(key)
   })
 }
+
+export interface Correction {
+  train: Train
+  /** Yazılana uymayan ses kuralları. */
+  rules: Rule[]
+}
+
+const LOOSE: Record<string, string> = { A: 'ae', I: 'ıiuü', D: 'dt', C: 'cç', K: 'kğg' }
+
+/** Yazılan parça bu ekin, ses kuralları yanlış uygulanmış hâli olabilir mi? Kalıptaki sabit harfler aynen tutmalı. */
+function resembles(form: string, written: string, template: string): boolean {
+  const body = template.replace(/^\((.)\)/, '')
+  const extra = form.length - body.length
+  return form.length === written.length && [...form].every((char, i) => {
+    if (char === written[i]) return true
+    const symbol = i < extra ? (LOOSE.I!.includes(char) ? 'I' : '') : body[i - extra]!
+    return !!LOOSE[symbol]?.includes(written[i]!)
+  })
+}
+
+/**
+ * Kurala uymayan bir yazımın doğrusunu bulur: dolapı, dolabı.
+ *
+ * Kökün ses özelliklerini kapatıp gevşek bir karşılaştırmayla hangi eklerin kastedildiğini arar,
+ * sonra aynı ekleri gerçek köke kurallarıyla ekler. Yalnızca analyze sözlükten çözüm bulamadıysa
+ * ya da kelime ancak küçük harfle yazılmış bir özel adla açıklanabiliyorsa çalışır.
+ */
+export function correct(word: string, readings: Train[], lexicon: Lexicon): Correction | null {
+  if (/['’]/.test(word)) return null
+  const lowercase = word[0] === fold(word)[0]
+  const trusted = (t: Train) => !t.root.guess && (t.root.kind !== 'özel ad' || !lowercase || t.wagons.length === 0)
+  if (readings.some(trusted)) return null
+
+  const target = fold(word)
+  const names = readings.filter((t) => !t.root.guess).map((t) => t.root.text)
+  let best: Train | null = null
+  const search = (naive: Train, root: Root) => {
+    if (naive.wagons.length > 0 && textOf(naive).length === target.length && endCost(naive.state) < Infinity) {
+      const real = naive.wagons.reduce<Train | null>((t, w) => t && attach(t, w.suffix), start(root))
+      if (real && textOf(real) !== target && (!best || real.cost < best.cost)) best = real
+    }
+    if (naive.wagons.length === MAX_WAGONS) return
+    for (const suffix of FROM.get(naive.state) ?? []) {
+      if (suffix.cost >= 1.9) continue // Seyrek ekler öneri için fazla zorlama kalır.
+      const next = attach(naive, suffix)
+      if (!next) continue
+      const { form } = next.wagons.at(-1)!
+      const from = textOf(next).length - form.length
+      if (resembles(form, target.slice(from, from + form.length), suffix.template)) search(next, root)
+    }
+  }
+  for (const root of lexicon.rootsOf(target)) {
+    // "iranlı" özel addan geliyor, başka bir kökün yanlış yazımı değil. "kitapı"da iki kök de aynı.
+    if (names.length > 0 && !names.includes(root.text)) continue
+    if (root.kind === 'özel ad' || !target.startsWith(root.text) || root.text.length < 2) continue
+    const { soft: _s, drops: _d, doubles: _i, front: _f, takesY: _y, ...naive } = root
+    search(start(naive), root)
+  }
+  if (!best) return null
+  return { train: best, rules: brokenRules(best, target) }
+}
+
+/** Yazılandan ilk ayrılan ekin kuralları: öğretici olan, hatanın olduğu yerdir. */
+function brokenRules(train: Train, target: string): Rule[] {
+  let step = start(train.root)
+  for (const { suffix } of train.wagons) {
+    step = attach(step, suffix)!
+    const text = textOf(step)
+    if (target.startsWith(text)) continue
+    const { form, rules } = step.wagons.at(-1)!
+    const suffixIsRight = target.slice(text.length - form.length, text.length) === form
+    // Ek doğruysa hata gövdededir, ekin kendi kurallarını saymak kafa karıştırır.
+    return rules.filter((r) => (r.sound === 'uyum' || r.sound === 'benzeşme') !== suffixIsRight)
+  }
+  return []
+}

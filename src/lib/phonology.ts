@@ -93,8 +93,8 @@ export function join(stem: Stem, template: string): Joined {
   if (optional) {
     const letter = optional[1]!
     body = template.slice(3)
-    if (stem.takesY && letter !== 'y') {
-      // su + (s)I, su + (n)In, su + (I)m: hepsi y ile bağlanır.
+    if (stem.takesY && letter !== 'y' && !(stem.text === 'ne' && letter === 's')) {
+      // su + (s)I, su + (n)In, su + (I)m: hepsi y ile bağlanır. Tek ayrıklık "nesi".
       buffer = 'y'
       if (letter === 'I') body = `I${body}`
     } else if (letter === 'I') {
