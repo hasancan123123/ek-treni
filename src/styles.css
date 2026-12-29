@@ -1,0 +1,91 @@
+:root {
+  --sari: #ffc62b;
+  --siyah: #1b1b1f;
+  --kirmizi: #d3202f;
+  --mavi: #1d4f91;
+  --yesil: #17704f;
+  --mor: #6b2f86;
+  --turuncu: #a8440c;
+  --gri: #5d5d66;
+  color: var(--siyah);
+  background: #fff;
+  font: 400 1.0625rem/1.5 'Overpass Variable', sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+h1, h2, h3, p, ul, ol { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--siyah); outline-offset: 3px; }
+header, .sahne, .alt, footer { padding-inline: clamp(1rem, 5vw, 4.5rem); }
+
+header { display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; align-items: center; padding-block: 1.25rem 0; background: var(--sari); }
+h1 { margin-right: auto; font-size: 1.75rem; font-weight: 900; letter-spacing: -0.02em; }
+nav { display: flex; border: 2px solid var(--siyah); }
+nav button { padding: 0.45rem 0.9rem 0.35rem; border: 0; background: none; font-weight: 700; }
+nav [aria-pressed='true'] { color: var(--sari); background: var(--siyah); }
+
+.sahne { padding-block: 2rem 2.25rem; background: var(--sari); }
+.giris { display: block; font-weight: 700; }
+.giris input { display: block; width: 100%; padding: 0.2rem 0 0; border: 0; border-bottom: 4px solid var(--siyah); border-radius: 0; outline: 0; background: none; font-size: clamp(1.5rem, 4.2vw, 3.25rem); font-weight: 800; letter-spacing: -0.02em; }
+.giris input:focus { border-color: var(--kirmizi); }
+.ornekler { display: flex; flex-wrap: wrap; gap: 0.35rem 1.1rem; margin-top: 0.8rem; }
+.ornekler button { max-width: 100%; padding: 0; border: 0; background: none; text-align: left; text-decoration: underline; text-underline-offset: 4px; overflow-wrap: anywhere; }
+.ornekler [aria-pressed='true'] { font-weight: 800; text-decoration-thickness: 3px; }
+.bos { margin-top: 2rem; font-size: 1.25rem; font-weight: 600; }
+.ana { margin-top: 1.25rem; padding: 0.6rem 1.1rem 0.5rem; border: 0; color: #fff; background: var(--siyah); font-weight: 700; }
+
+/* Tek ray: sığmazsa Ray.tsx küçültür, sonra kaydırır. */
+.ray { margin-top: 1.5rem; overflow-x: auto; scrollbar-color: var(--siyah) transparent; }
+.ray > div { display: flex; gap: 1.75rem; width: max-content; min-width: 100%; background: linear-gradient(var(--siyah) 0 0) 0 calc(100% - 0.65rem) / 100% 0.3rem no-repeat; }
+.tren { display: flex; flex: none; }
+.tren li { position: relative; flex: none; height: 8rem; padding: 1.6rem 0.8rem 0 0; animation: yanas 0.35s cubic-bezier(0.2, 0.8, 0.3, 1) both; }
+.tren li:last-child { padding-right: 0; }
+/* Vagonlar arasındaki bağlantı */
+.tren li:not(:last-child)::after { content: ''; position: absolute; right: 0; bottom: 2.55rem; width: 0.8rem; height: 0.3rem; background: var(--siyah); }
+.tren button { position: relative; display: flex; flex-direction: column; justify-content: center; min-width: 4.75rem; height: 4.5rem; padding: 0.3rem 0.8rem 0.5rem; border: 0; color: #fff; text-align: left; }
+.tren b { font-size: 1.75rem; font-weight: 800; line-height: 1.15; }
+.tren span { font-size: 0.8125rem; line-height: 1.15; white-space: nowrap; }
+/* Tekerlekler */
+.tren button::after { content: ''; position: absolute; left: 0.5rem; right: 0.5rem; bottom: -0.95rem; height: 1.3rem; background: radial-gradient(circle at 0.65rem 50%, #fff 0 0.17rem, var(--siyah) 0.2rem 0.62rem, transparent 0.65rem), radial-gradient(circle at calc(100% - 0.65rem) 50%, #fff 0 0.17rem, var(--siyah) 0.2rem 0.62rem, transparent 0.65rem); }
+.tren [aria-pressed='true'] { box-shadow: 0 -0.4rem 0 var(--siyah); }
+.loko button { padding-left: 1.1rem; background: var(--kirmizi); border-radius: 1.6rem 0 0 0; }
+/* Baca */
+.loko button::before { content: ''; position: absolute; top: -0.85rem; left: 1.7rem; width: 1rem; height: 0.9rem; background: var(--kirmizi); border-top: 0.3rem solid var(--siyah); }
+.isim > button, button.isim { background: var(--mavi); }
+.fiil > button, button.fiil { background: var(--mor); }
+.kişi > button, button.kişi { background: var(--turuncu); }
+.yapım > button, button.yapım { background: var(--yesil); }
+@keyframes yanas { from { opacity: 0; transform: translateX(3rem); } }
+
+.alt { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 2rem clamp(2rem, 5vw, 5rem); padding-block: 2.5rem; }
+h2 { margin-bottom: 0.4rem; font-size: 1.5rem; font-weight: 800; line-height: 1.2; overflow-wrap: anywhere; }
+h3 { font-size: 1.0625rem; font-weight: 800; }
+.okumalar { margin-top: 0.3rem; }
+section > .ana + h3 { margin-top: 2rem; }
+.okumalar button { display: block; width: 100%; padding: 0.6rem 0.75rem 0.5rem; border: 0; border-left: 5px solid #dcdce2; background: none; text-align: left; overflow-wrap: anywhere; }
+.okumalar [aria-pressed='true'] { border-color: var(--kirmizi); background: #f4f4f7; }
+.okumalar b, .okumalar span { display: block; }
+.okumalar span { font-size: 0.9375rem; color: var(--gri); }
+
+/* Hat haritası gibi: duraklar bir çizgi üzerinde. */
+.duraklar > li { position: relative; padding: 0 0 1.5rem 2rem; }
+.duraklar > li::before { content: ''; position: absolute; left: 0.4rem; top: 0.6rem; bottom: -0.6rem; width: 0.3rem; background: var(--siyah); }
+.duraklar > li:last-child::before { display: none; }
+.duraklar > li::after { content: ''; position: absolute; left: 0; top: 0.35rem; width: 1.1rem; height: 1.1rem; border: 0.28rem solid var(--siyah); border-radius: 50%; background: #fff; }
+.duraklar > .secili::after { background: var(--kirmizi); }
+.kelime { display: block; font-size: 1.25rem; font-weight: 800; line-height: 1.4; overflow-wrap: anywhere; }
+.duraklar h3 { font-weight: 700; }
+.duraklar p, .duraklar ul { max-width: 62ch; color: #3c3c44; }
+.duraklar ul { margin-top: 0.25rem; padding-left: 1.1rem; list-style: disc; }
+.bicim { color: var(--gri); }
+
+.grup { margin-top: 1.25rem; }
+.grup ul { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.4rem; }
+.grup button { padding: 0.4rem 0.7rem 0.3rem; border: 0; color: #fff; }
+.grup b { font-weight: 800; }
+footer { padding-block: 1.5rem 2.5rem; color: var(--gri); }
+
+@media (max-width: 52rem) { .alt { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) { .tren li { animation: none; } }
